@@ -242,9 +242,9 @@ WORKBUDDY_ACCESS_TOKEN
 
 ### 做完之后会怎样
 
-你的 Fork 每天自动跑**一次**，北京时间 00:36（UTC 16:36）。今天已经领过时，再跑会得到 `ALREADY`，不会多领 100 积分。
+你的 Fork 每天自动跑**两次**，北京时间 12:00 和 18:00（UTC 04:00 / 10:00）。今天已经领过时，再跑会得到 `ALREADY`，不会多领 100 积分，也不会推送消息。
 
-> 只跑一次意味着**没有当日补跑**：GitHub 偶尔会把定时任务推迟或直接丢掉，那一槽就没了。手上有空时点一次 **Run workflow** 补上即可（已签过会自动跳过，不会重复领）。
+> 两趟是**主跑 + 兜底**：12:00 那趟正常领取；万一被 GitHub 推迟/丢掉，或那趟报错（登录态抖动、接口 5xx），18:00 那趟会自动补上。所以手动补跑的机会也比以前多一次。
 
 登录大约过一段时间会失效。失效时这次运行是红色的，日志里有登录态失效或 HTTP 401。登录文件里还能复制 `accessToken` 时，重新打开桌面端并登录，再按第 4 步和第 5 步更新同一个 `WORKBUDDY_ACCESS_TOKEN`。文件里仍然没有可复制的 token 时，用上面的短信办法换一行新的 refreshToken，贴进同一个 Secret。然后按第 6 步再跑一次。
 
@@ -312,7 +312,7 @@ WORKBUDDY_ACCESS_TOKEN
 Python 3.12，只用标准库，没有第三方依赖，也没有前端。定时任务在 GitHub Actions 上跑。登录态只放在仓库 Secrets 里。
 
 ```text
-GitHub Actions（北京时间 00:36，每天一次）
+GitHub Actions（北京时间 12:00、18:00，每天两次）
         │
         ▼
 scripts/checkin.py
@@ -332,7 +332,7 @@ scripts/checkin.py
 | 定时 | `.github/workflows/daily-checkin.yml` |
 | 接口域名 | `https://www.codebuddy.cn`，备选 `https://copilot.tencent.com` |
 
-定时躲开整点（00:36 UTC+8）。GitHub 可能推迟或丢掉这一槽，当天没有自动补跑，需要手动点一次 Run workflow。定时任务只在默认分支上运行。
+定时定在北京时间 12:00 和 18:00（即 UTC 04:00 / 10:00）。整点是 GitHub Actions 的全球调度高峰，偶尔会被推迟十几分钟甚至丢掉一个槽；因为一天有两趟，18:00 那趟能兜住上午的失败或缺失，实在都没跑成就手动点一次 Run workflow。定时任务只在默认分支上运行。
 
 ### 每天实际做了什么
 
