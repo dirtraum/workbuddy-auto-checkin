@@ -1,5 +1,6 @@
 name: WorkBuddy Daily Checkin
 
+# 重新注册标记：2026-12-05 重建 schedule 索引
 on:
   schedule:
     # 北京时间每天两次：12:17 和 18:13（CST = UTC + 8）
